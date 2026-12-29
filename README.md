@@ -39,3 +39,20 @@ The same notebook is also on Google Colab: https://colab.research.google.com/dri
 
 - The tests in the last cell are the ones freeCodeCamp ships with the project, unmodified.
 - The data is the freeCodeCamp boilerplate data set, not personal data.
+
+## The working module
+
+The notebook is the answer as freeCodeCamp wants it. `mean_var_std.py` is the same calculation as a plain module you can import, run, and test without a notebook:
+
+```bash
+python mean_var_std.py          # prints the six statistics for [0..8] as JSON
+python -m unittest -v           # 9 tests, no notebook, no data
+```
+
+It validates the input length, reshapes with NumPy, and returns plain Python floats so the result serialises to JSON. Tested values: mean `[[3,4,5],[1,4,7],4]`, variance `[[6,6,6],[0.666...],[6.666...]]`, max `[[6,7,8],[2,5,8],8]`, sum `[[9,12,15],[3,12,21],36]`.
+
+## Interview question
+
+**Why return lists of floats instead of NumPy arrays?**
+
+Because the boundary of a function is a contract, and a NumPy array is a type the caller now has to know about. Lists serialise to JSON with no encoder, print readably, and compare cleanly in a test. The cost is a copy; at nine numbers that cost is nothing, and at a size where it mattered the caller would be passing arrays in anyway.
