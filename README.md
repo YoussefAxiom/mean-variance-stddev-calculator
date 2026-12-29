@@ -2,7 +2,7 @@
 
 Takes a list of nine numbers, reshapes it into a 3x3 NumPy matrix, and returns the mean, variance, standard deviation, max, min and sum for the columns, the rows and the flattened matrix.
 
-This is project 2 of the four freeCodeCamp **Data Analysis with Python** certification projects. The notebook holds the solution and the official freeCodeCamp unit tests that grade it.
+This is project 1 of the five freeCodeCamp **Data Analysis with Python** certification projects. The notebook holds the solution and freeCodeCamp's grading tests, adapted so they run inside the notebook.
 
 ## What it does
 
@@ -19,7 +19,7 @@ No data file: the input is the list passed to `calculate()`.
 
 | File | What it is |
 | --- | --- |
-| `1-Mean-Variance-Standard-Deviation-Calculator.ipynb` | The notebook: solution cells plus the official freeCodeCamp test suite |
+| `1-Mean-Variance-Standard-Deviation-Calculator.ipynb` | The notebook: solution cells plus freeCodeCamp's grading tests, adapted to run in the notebook |
 | `requirements.txt` | The packages the notebook imports |
 
 ## Run it
@@ -37,7 +37,7 @@ The same notebook is also on Google Colab: https://colab.research.google.com/dri
 
 ## Notes
 
-- The tests in the last cell are the ones freeCodeCamp ships with the project, unmodified.
+- The tests in the last cell are freeCodeCamp's grading tests adapted to run in the notebook: the same three cases and the same expected values, with the module imported and the runner replaced. They are not the boilerplate file byte for byte. The CI job runs this repository's own suite in `test_mean_var_std.py`, not freeCodeCamp's.
 - The data is the freeCodeCamp boilerplate data set, not personal data.
 
 ## The working module
